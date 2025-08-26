@@ -10,12 +10,16 @@ WELCOME_MESSAGE = """How would you like to know weather?
 2. Zip Code
 Enter your choice (default 1): """
 
-def pretty_json(data, level):
+def pretty_json(data, level=0):
     space = " " * 3 * level
     for key, value in data.items():
         if type(value) == dict:
             print(f'{space}- {key}: ')
             pretty_json(value, level+1)
+        elif type(value) == list:
+            print(f'{space}- {key}: ')
+            for i in value:
+                pretty_json(i, level+1)
         else:
             print(f'{space}- {key}: {value}')
 
@@ -23,8 +27,8 @@ def get_weather_forecast_by_days(city, days):
     params = {'q': city, 'days': days, 'key': API_KEY}
     response = requests.get(FORECAST_URL, params = params)
     data = response.json()
-    print(type(data))
-    print(data["forecast"]["forecastday"][0]["date"])
+    pretty_json(data)
+    # print(data["forecast"]["forecastday"][0]["date"])
 
 
 def get_weather_by_city(city):
